@@ -1,0 +1,147 @@
+@charset "utf-8";
+/* Yale UFAO | Dynamic Forms | 2.0 test
+   Keep vendor visibility rules, field widths and table structure intact. */
+body {
+  margin: 0;
+  background: #f4f6f8 !important;
+  color: #202b36;
+  font: 16px/1.55 "Segoe UI", Arial, Helvetica, sans-serif;
+}
+#Form1 {
+  --navy: #00356b;
+  --line: #d6dfe8;
+  box-sizing: border-box;
+  width: 94%;
+  max-width: 1100px;
+  margin: 36px auto;
+  padding: clamp(16px, 3vw, 36px);
+  background: white;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--navy);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgb(0 53 107 / 10%);
+  overflow-wrap: anywhere;
+}
+#header {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px 16px;
+  margin-bottom: 24px;
+  background: #00356b;
+  color: white;
+  text-align: center;
+  border-radius: 8px;
+}
+#Form1 img { max-width: 100%; height: auto; }
+#Form1 h1, #Form1 h2 {
+  font: 400 2.125rem/1.25 Georgia, serif;
+  color: var(--navy);
+  margin: 0 0 16px;
+}
+#Form1 h2 { font-size: 1.625rem; margin-top: 26px; }
+#Form1 h3 {
+  font-size: 1.25rem;
+  color: var(--navy);
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 8px;
+  margin: 26px 0 14px;
+}
+#Form1 h4 { font-size: 1.0625rem; margin: 18px 0 8px; }
+#Form1 p { margin: 0 0 14px; }
+#Form1 .small { font-size: .875rem; color: #495967; }
+#Form1 a { color: #155a99; text-decoration: underline; text-underline-offset: 3px; }
+#Form1 #header :is(h1,h2,h3,h4,p,a,.small) { color: inherit; }
+#header > :last-child { margin-bottom: 0; }
+
+/* Preserve generated rows and nested option groups. */
+#DynamicFormPanel { max-width: 100%; }
+#DynamicFormPanel table { max-width: 100%; }
+#DynamicFormPanel table td { padding-bottom: 8px; vertical-align: top; }
+.labelRight { text-align: right; padding-right: 15px; }
+#Form1 label { font-weight: 600; }
+#Form1 .example {
+  margin: 18px 0;
+  padding: 14px 18px;
+  color: #143751;
+  background: #edf4fc;
+  border: 1px solid #c9dcef;
+  border-left: 5px solid #286dc0;
+  border-radius: 6px;
+  font-size: .9375rem;
+}
+#Form1 .example p:last-child { margin-bottom: 0; }
+
+/* Avoid styling hidden fields, image controls and vendor icon buttons. */
+#Form1 :is(input:not([type]), input[type=text], input[type=email],
+  input[type=number], input[type=date], input[type=tel], input[type=url],
+  input[type=password], select, textarea) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 9px 10px;
+  font: 1rem/1.4 "Segoe UI", Arial, sans-serif;
+  color: #202b36;
+  background-color: white;
+  border: 1px solid #748595;
+  border-radius: 6px;
+}
+#Form1 textarea { min-height: 120px; resize: vertical; }
+#Form1 :is(input[type=checkbox],input[type=radio]) {
+  accent-color: var(--navy);
+  vertical-align: middle;
+  margin-right: 6px;
+}
+#Form1 input[type=file] { max-width: 100%; }
+#Form1 :is(input[readonly],textarea[readonly],input:disabled,select:disabled,textarea:disabled) {
+  background-color: #eff2f5;
+  color: #465362;
+}
+#Form1 :is(input[type=submit],input[type=button],button[type=submit]) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 5px 0;
+  padding: 10px 20px;
+  border: 1px solid var(--navy);
+  border-radius: 6px;
+  background: var(--navy);
+  color: white;
+  font: 600 1rem/1.4 "Segoe UI", Arial, sans-serif;
+  white-space: normal;
+  cursor: pointer;
+}
+#Form1 :is(input[type=submit],input[type=button],button[type=submit]):enabled:hover {
+  background: #002548;
+}
+#Form1 :is(input[type=submit],input[type=button],button[type=submit]):disabled {
+  background: #e2e8ee;
+  color: #465362;
+  border-color: #bcc8d4;
+  cursor: default;
+}
+#Form1 :focus-visible {
+  outline: 3px solid #175a9e;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+#Form1 #header :focus-visible { outline-color: white; }
+#Form1 :is(.error,.validation-error,.field-validation-error) { color: #a32020; font-weight: 600; }
+#Form1 :is(input,select,textarea)[aria-invalid=true] { border: 2px solid #a32020; }
+#UpdateInfoPanel { margin-top: 24px; padding-top: 16px; border-top: 1px solid #d6dfe8; }
+#UpdateInfoPanel::after { content: ""; display: table; clear: both; }
+
+@media screen and (max-width: 600px) {
+  #Form1 { width: 100%; margin: 0; border-radius: 0; padding: 14px; }
+  #Form1 h1 { font-size: 1.625rem; }
+  #Form1 h2 { font-size: 1.375rem; }
+  #DynamicFormPanel { overflow-x: auto; padding: 6px; }
+  .labelRight { text-align: left; padding-right: 8px; }
+}
+@media print {
+  body { background: white !important; color: black; font-size: 11pt; }
+  #Form1 { width: 100%; max-width: none; margin: 0; padding: 0; border: none; box-shadow: none; }
+  #header { color: black; background: white; border-bottom: 2px solid black; }
+  #Form1 :is(input[type=submit],input[type=button],button[type=submit]) { display: none; }
+  #Form1 :is(h1,h2,h3,h4) { break-after: avoid; }
+  #Form1 :is(tr,.example) { break-inside: avoid; }
+}
